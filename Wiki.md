@@ -10,10 +10,10 @@ library(PlanBsmooth)
 library(tidyverse)  
 
 I've supplied three example data files in the data directory. You can copy these to your computer and then set up the names in the following manner:  
-data.dir <- "C:\\Users\\chris.legault\\Desktop\\PlanBsmooth\\data\\"  
+data.dir <- "C:/Users/chris.legault/Desktop/PlanBsmooth/data/"  
 data.file.name <- "gbcod"  
 adios.file.name <- "ADIOS_SV_164712_GBK_NONE_strat_mean"  
-od <- "C:\\Users\\chris.legault\\Desktop\\PlanBsmooth\\plots\\"  
+od <- "C:/Users/chris.legault/Desktop/PlanBsmooth/plots/"  
 
 The process is to first get the data into a data frame with variables Year and avg. You can do this using your own csv file as so:
 raw.avg <- ReadRaw(data.dir, data.file.name) # accepting defaults for the other options
