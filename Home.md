@@ -1,0 +1,43 @@
+Welcome to the PlanBsmooth wiki!
+
+This is a simple R package to standardize the Plan B smooth approach for the groundfish operational assessments in 2017. It is a work in progress. I welcome feedback, you can use the issues section directly, send me an email, or stop by my office.
+
+To get started, you'll want to grab the latest and greatest version of the package:
+devtools::install_github("cmlegault/PlanBsmooth")
+
+and then load it and tidyverse:
+library(PlanBsmooth)
+library(tidyverse)
+
+I've supplied three example data files in the data directory. You can copy these to your computer and then set up the names in the following manner:
+data.dir <- "C:\\Users\\chris.legault\\Desktop\\PlanBsmooth\\data\\"
+data.file.name <- "gbcod"
+adios.file.name <- "ADIOS_SV_164712_GBK_NONE_strat_mean"
+od <- "C:\\Users\\chris.legault\\Desktop\\PlanBsmooth\\plots\\"
+
+The process is to first get the data into a data frame with variables Year and avg. You can do this using your own csv file as so:
+raw.avg <- ReadRaw(data.dir, data.file.name) # accepting defaults for the other options
+
+or you can be explicit in defining each option, as with this example of importing an ADIOS! file:
+adios.avg <- ReadADIOS(data.dir        = data.dir,
+                       adios.file.name = adios.file.name,
+                       od              = data.dir,
+                       standardize     = TRUE,
+                       usesurvey       = NA,
+                       saveplots       = FALSE)
+
+Once you have the data frame, it is just a single call to get the multiplier for the terminal year:
+res <- ApplyPlanBsmooth(adios.avg,
+                        od,
+                        my.title      = "GB Cod",
+                        terminal.year = NA,
+                        nyears        = 33,
+                        loess.span    = 0.3,
+                        saveplots     = FALSE)
+
+Note that the final four options repeat the defaults, so are not needed if you want to use the default settings.
+
+The variable res is a list with all the components of the Plan B smooth approach (data, loess fit with standard errors, data and log linear fit for most recent three years, and multiplier). The multiplier is what is used to modify the recent three year average of catch (used in GB cod) or quota.
+
+Future developments include 1) adding a function to read in a time series of catch or quota, to allow the final calculation to occur, 2) adding a function to conduct a retrospective analysis, 3) adding a wrapper to conduct a number of sensitivity analyses (e.g., changing the number of years or span in the loess), and 4) improving the graphics so that the files and settings are recorded somehow as part of the saved figure. Other suggestions welcome.
+
