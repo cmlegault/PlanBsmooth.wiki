@@ -26,12 +26,19 @@ adios.avg <- ReadADIOS(data.dir        = data.dir,
                        usesurvey       = NA,  
                        saveplots       = FALSE)  
 
-There are times when you do not want to use all the surveys available to create the average, for example due to a particular survey not catching old fish. The usesurvey option in ReadRaw and ReadADIOS allow the user to select which surveys to average by supplying a vector of either TRUE/FALSE for each available survey. For example,  
+There are times when you do not want to use all the surveys available to create the average, for example due to a particular survey not catching old fish. The usesurvey option in ReadRaw and ReadADIOS allow the user to select which surveys to average by supplying a vector of either TRUE/FALSE for each available survey. For example, 
+ccyt.test <- ReadADIOS(data.dir        = data.dir,  
+                  adios.file.name = "ADIOS_SV_172909_CCGOM_NONE_strat_mean",  
+                  od              = data.dir,  
+                  standardize     = FALSE,  
+                  usesurvey       = NA,
+                  saveplots       = TRUE)  
+will use all four surveys to create the average. You can look at the file "adios_converted_data_172909_CCGOM.csv" in the data directory to see the ordering of the surveys. They follow the ADIOS! standard of being sorted by Purpose Code then Survey. So in this example the four surveys are ordered NMFS fall, NMFS spring, MADMF fall, MADMF spring. If you want to compute the average using only the two NMFS surveys, use: 
 ccyt.avg <- ReadADIOS(data.dir        = data.dir,  
                   adios.file.name = "ADIOS_SV_172909_CCGOM_NONE_strat_mean",  
                   od              = data.dir,  
                   standardize     = FALSE,  
-                  usesurvey       = c(FALSE, FALSE, TRUE, TRUE), # use only the two NMFS surveys (do not use MADMF)  
+                  usesurvey       = c(TRUE, TRUE, FALSE, FALSE), # use only the two NMFS surveys (do not use MADMF)  
                   saveplots       = FALSE)  
    
 Once you have the data frame, it is just a single call to get the multiplier for the terminal year:  
