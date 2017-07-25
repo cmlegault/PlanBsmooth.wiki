@@ -26,6 +26,14 @@ adios.avg <- ReadADIOS(data.dir        = data.dir,
                        usesurvey       = NA,  
                        saveplots       = FALSE)  
 
+There are times when you do not want to use all the surveys available to create the average, for example due to a particular survey not catching old fish. The usesurvey option in ReadRaw and ReadADIOS allow the user to select which surveys to average by supplying a vector of either TRUE/FALSE for each available survey. For example,
+ccyt.avg <- ReadADIOS(data.dir        = data.dir,
+                  adios.file.name = "ADIOS_SV_172909_CCGOM_NONE_strat_mean",
+                  od              = data.dir,
+                  standardize     = FALSE,
+                  usesurvey       = c(FALSE, FALSE, TRUE, TRUE), # use only the two NMFS surveys (do not use MADMF)
+                  saveplots       = FALSE)
+   
 Once you have the data frame, it is just a single call to get the multiplier for the terminal year:  
 res <- ApplyPlanBsmooth(adios.avg,  
                         od,  
