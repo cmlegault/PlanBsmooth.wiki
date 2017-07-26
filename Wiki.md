@@ -10,10 +10,10 @@ and then load it and tidyverse:
 `    library(tidyverse)  `  
 
 I've supplied three example data files in the data directory. You can copy these to your computer and then set up the names in the following manner:  
-    my.data.dir <- "C:/Users/chris.legault/Desktop/runPlanBsmooth/data"  
-    gbcod.raw.file.name <- "gbcod"  
-    gbcod.adios.file.name <- "ADIOS_SV_164712_GBK_NONE_strat_mean"  
-    my.out.dir <- "C:/Users/chris.legault/Desktop/runPlanBsmooth/plots/"  
+`    my.data.dir <- "C:/Users/chris.legault/Desktop/runPlanBsmooth/data"  `  
+    `gbcod.raw.file.name <- "gbcod"  `  
+    `gbcod.adios.file.name <- "ADIOS_SV_164712_GBK_NONE_strat_mean"  `  
+    `my.out.dir <- "C:/Users/chris.legault/Desktop/runPlanBsmooth/plots/"  `  
 
 The process is to first get the data into a data frame with variables Year and avg. You can do this using your own csv file as so:
 raw.avg <- ReadRaw(my.data.dir, gbcod.raw.file.name) # accepting defaults for the other options
