@@ -13,7 +13,7 @@ I've supplied three example data files in the data directory. You can copy these
     data.dir <- "C:/Users/chris.legault/Desktop/PlanBsmooth/data/"  
     data.file.name <- "gbcod"  
     adios.file.name <- "ADIOS_SV_164712_GBK_NONE_strat_mean"  
-    od <- "C:/Users/chris.legault/Desktop/PlanBsmooth/plots/"  
+    out.dir <- "C:/Users/chris.legault/Desktop/PlanBsmooth/plots/"  
 
 The process is to first get the data into a data frame with variables Year and avg. You can do this using your own csv file as so:
 raw.avg <- ReadRaw(data.dir, data.file.name) # accepting defaults for the other options
@@ -21,7 +21,7 @@ raw.avg <- ReadRaw(data.dir, data.file.name) # accepting defaults for the other 
 or you can be explicit in defining each option, as with this example of importing an ADIOS! file:  
 adios.avg <- ReadADIOS(data.dir        = data.dir,  
                        adios.file.name = adios.file.name,  
-                       od              = data.dir,  
+                       od              = out.dir,  
                        standardize     = TRUE,  
                        usesurvey       = NA,  
                        saveplots       = FALSE)  
@@ -29,21 +29,21 @@ adios.avg <- ReadADIOS(data.dir        = data.dir,
 There are times when you do not want to use all the surveys available to create the average, for example due to a particular survey not catching old fish. The usesurvey option in ReadRaw and ReadADIOS allow the user to select which surveys to average by supplying a vector of either TRUE/FALSE for each available survey. For example, 
 ccyt.test <- ReadADIOS(data.dir        = data.dir,  
                   adios.file.name = "ADIOS_SV_172909_CCGOM_NONE_strat_mean",  
-                  od              = data.dir,  
+                  od              = out.dir,  
                   standardize     = FALSE,  
                   usesurvey       = NA,
                   saveplots       = TRUE)  
-will use all four surveys to create the average. You can look at the file "adios_converted_data_172909_CCGOM.csv" in the data directory to see the ordering of the surveys. They follow the ADIOS! standard of being sorted by Purpose Code then Survey. So in this example the four surveys are ordered NMFS fall, NMFS spring, MADMF fall, MADMF spring. If you want to compute the average using only the two NMFS surveys, use: 
+will use all four surveys to create the average. Both ReadRaw and ReadADIOS print to screen the surveys available in the order needed for the usesurvey variable. Alternatively, you can look at the file "adios_converted_data_172909_CCGOM.csv" in the data directory to see the ordering of the surveys. They follow the ADIOS! standard of being sorted by Purpose Code then Survey. So in this example the four surveys are ordered NMFS fall, NMFS spring, MADMF fall, MADMF spring. If you want to compute the average using only the two NMFS surveys, use: 
 ccyt.avg <- ReadADIOS(data.dir        = data.dir,  
                   adios.file.name = "ADIOS_SV_172909_CCGOM_NONE_strat_mean",  
-                  od              = data.dir,  
+                  od              = out.dir,  
                   standardize     = FALSE,  
                   usesurvey       = c(TRUE, TRUE, FALSE, FALSE), # use only the two NMFS surveys (do not use MADMF)  
                   saveplots       = FALSE)  
    
 Once you have the data frame, it is just a single call to get the multiplier for the terminal year:  
 res <- ApplyPlanBsmooth(adios.avg,  
-                        od,  
+                        od            = out.dir,  
                         my.title      = "GB Cod",  
                         terminal.year = NA,  
                         nyears        = 33,  
