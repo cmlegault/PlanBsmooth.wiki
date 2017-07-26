@@ -38,7 +38,7 @@ will use all four surveys to create the average. Both ReadRaw and ReadADIOS prin
                   `adios.file.name = "ADIOS_SV_172909_CCGOM_NONE_strat_mean",`  
                   `od              = my.out.dir,`  
                   `standardize     = FALSE,`  
-                  `usesurvey       = c(TRUE, TRUE, FALSE, FALSE), # use only the 2 NMFS surveys (do not use MADMF)`  
+                  `usesurvey       = c(TRUE, TRUE, FALSE, FALSE), # use only the 2 NMFS surveys`  
                   `saveplots       = FALSE)`  
    
 If you have a network connection made, you can access the ADIOS! directory directly using  
