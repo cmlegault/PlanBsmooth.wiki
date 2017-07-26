@@ -15,47 +15,47 @@ I've supplied three example data files in the data directory. You can copy these
     `gbcod.adios.file.name <- "ADIOS_SV_164712_GBK_NONE_strat_mean"  `  
     `my.out.dir <- "C:/Users/chris.legault/Desktop/runPlanBsmooth/plots/"  `  
 
-The process is to first get the data into a data frame with variables Year and avg. You can do this using your own csv file as so:
-raw.avg <- ReadRaw(my.data.dir, gbcod.raw.file.name) # accepting defaults for the other options
+The process is to first get the data into a data frame with variables Year and avg. You can do this using your own csv file as so:  
+`raw.avg <- ReadRaw(my.data.dir, gbcod.raw.file.name) # accepting defaults for the other options`
 
 or you can be explicit in defining each option, as with this example of importing an ADIOS! file:  
-gbcod.avg <- ReadADIOS(data.dir        = my.data.dir,  
-                       adios.file.name = gbcod.adios.file.name,  
-                       od              = my.out.dir,  
-                       standardize     = FALSE,  
-                       usesurvey       = NA,  
-                       saveplots       = FALSE)  
+`gbcod.avg <- ReadADIOS(data.dir        = my.data.dir,  `
+                       `adios.file.name = gbcod.adios.file.name,  `
+                       `od              = my.out.dir,  `
+                       `standardize     = FALSE,  `
+                       `usesurvey       = NA,  `
+                       `saveplots       = FALSE)  `
 
 There are times when you do not want to use all the surveys available to create the average, for example due to a particular survey not catching old fish. The usesurvey option in ReadRaw and ReadADIOS allow the user to select which surveys to average by supplying a vector of either TRUE/FALSE for each available survey. For example, 
-ccyt.test <- ReadADIOS(data.dir   = my.data.dir,  
-                  adios.file.name = "ADIOS_SV_172909_CCGOM_NONE_strat_mean",  
-                  od              = my.out.dir,  
-                  standardize     = FALSE,  
-                  usesurvey       = NA,
-                  saveplots       = TRUE)  
+`ccyt.test <- ReadADIOS(data.dir   = my.data.dir,  `
+                  `adios.file.name = "ADIOS_SV_172909_CCGOM_NONE_strat_mean",  `
+                  `od              = my.out.dir,  `
+                  `standardize     = FALSE,  `
+                  `usesurvey       = NA,`
+                  `saveplots       = TRUE)`  
 will use all four surveys to create the average. Both ReadRaw and ReadADIOS print to screen the surveys available in the order needed for the usesurvey variable. Alternatively, you can look at the file "adios_converted_data_172909_CCGOM.csv" in the output directory to see the ordering of the surveys. They follow the ADIOS! standard of being sorted by Purpose Code then Survey. So in this example the four surveys are ordered NMFS fall, NMFS spring, MADMF fall, MADMF spring. If you want to compute the average using only the two NMFS surveys, use: 
-ccyt.avg <- ReadADIOS(data.dir    = my.data.dir,  
-                  adios.file.name = "ADIOS_SV_172909_CCGOM_NONE_strat_mean",  
-                  od              = my.out.dir,  
-                  standardize     = FALSE,  
-                  usesurvey       = c(TRUE, TRUE, FALSE, FALSE), # use only the two NMFS surveys (do not use MADMF)  
-                  saveplots       = FALSE)  
+`ccyt.avg <- ReadADIOS(data.dir    = my.data.dir,  `
+                  `adios.file.name = "ADIOS_SV_172909_CCGOM_NONE_strat_mean",  `
+                  `od              = my.out.dir,  `
+                  `standardize     = FALSE,  `
+                  `usesurvey       = c(TRUE, TRUE, FALSE, FALSE), # use only the 2 NMFS surveys (do not use MADMF)  `
+                  `saveplots       = FALSE)`  
    
 If you have a network connection made, you can access the ADIOS! directory directly using
-adios.dir <- "//net/home0/pdy/pub/STOCKEFF/ADIOS/ADIOS_SV/website/webfiles"  
+`adios.dir <- "//net/home0/pdy/pub/STOCKEFF/ADIOS/ADIOS_SV/website/webfiles"`  
 then a simple call accepting defaults is
-gbcod.avg <- ReadADIOS(adios.dir, gbcod.adios.file.name)  
+`gbcod.avg <- ReadADIOS(adios.dir, gbcod.adios.file.name)`  
 
 Once you have the data frame, it is just a single call to get the multiplier for the terminal year: 
-gbcod.res <- ApplyPlanBsmooth(gbcod.avg, my.title="Georges Bank Cod")  
+`gbcod.res <- ApplyPlanBsmooth(gbcod.avg, my.title="Georges Bank Cod")`  
 or defining each variable explicitly:  
-gbcod.res <- ApplyPlanBsmooth(dat           = gbcod.avg,  
-                              od            = my.out.dir,  
-                              my.title      = "Georges Bank Cod",  
-                              terminal.year = NA,  
-                              nyears        = 33,  
-                              loess.span    = 0.3,  
-                              saveplots     = FALSE)  
+`gbcod.res <- ApplyPlanBsmooth(dat           = gbcod.avg,  `
+                              `od            = my.out.dir,  `
+                              `my.title      = "Georges Bank Cod",  `
+                              `terminal.year = NA,  `
+                              `nyears        = 33,  `
+                              `loess.span    = 0.3,  `
+                              `saveplots     = FALSE)`  
 
 The variable gbcod.res is a list with all the components of the Plan B smooth approach (data, loess fit with standard errors, data and log linear fit for most recent three years, and multiplier). The multiplier is what is used to modify the recent three year average of catch (used in GB cod) or quota.
 
