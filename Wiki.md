@@ -16,15 +16,15 @@ I've supplied three example data files in the data directory. You can copy these
     `my.out.dir <- "C:/Users/chris.legault/Desktop/runPlanBsmooth/plots/"  `  
 
 The process is to first get the data into a data frame with variables Year and avg. You can do this using your own csv file as so:  
-`raw.avg <- ReadRaw(my.data.dir, gbcod.raw.file.name) # accepting defaults for the other options`
+`raw.avg <- ReadRaw(my.data.dir, gbcod.raw.file.name) # accepting defaults`
 
 or you can be explicit in defining each option, as with this example of importing an ADIOS! file:  
-`gbcod.avg <- ReadADIOS(data.dir        = my.data.dir,  `
-                       `adios.file.name = gbcod.adios.file.name,  `
-                       `od              = my.out.dir,  `
-                       `standardize     = FALSE,  `
-                       `usesurvey       = NA,  `
-                       `saveplots       = FALSE)  `
+`gbcod.avg <- ReadADIOS(data.dir        = my.data.dir,`  
+`                       adios.file.name = gbcod.adios.file.name,`  
+`                       od              = my.out.dir,`  
+`                       standardize     = FALSE,`  
+`                       usesurvey       = NA,`  
+`                       saveplots       = FALSE)`  
 
 There are times when you do not want to use all the surveys available to create the average, for example due to a particular survey not catching old fish. The usesurvey option in ReadRaw and ReadADIOS allow the user to select which surveys to average by supplying a vector of either TRUE/FALSE for each available survey. For example, 
 `ccyt.test <- ReadADIOS(data.dir   = my.data.dir,  `
