@@ -6,7 +6,7 @@ To get started, you'll want to grab the latest and greatest version of the packa
 `devtools::install_github("cmlegault/PlanBsmooth")`    
 
 and then load it and tidyverse:  
-`library(PlanBsmooth)
+`library(PlanBsmooth) \n'
 library(tidyverse)`
 
 I've supplied three example data files in the data directory. You can copy these to your computer and then set up the names in the following manner:  
