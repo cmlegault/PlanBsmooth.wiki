@@ -3,7 +3,9 @@ Welcome to the PlanBsmooth wiki!
 This is a simple R package to standardize the Plan B smooth approach for the groundfish operational assessments in 2017. It is a work in progress. I welcome feedback, you can use the issues section directly, send me an email, or stop by my office.
 
 To get started, you'll want to grab the latest and greatest version of the package:
-    devtools::install_github("cmlegault/PlanBsmooth")
+'''R
+devtools::install_github("cmlegault/PlanBsmooth")
+'''
 
 and then load it and tidyverse:  
     library(PlanBsmooth)  
