@@ -8,6 +8,7 @@ To use the function specifying all defaults
 `nyears = 33,`  
 `loess.span = NA,`  
 `npeels = 7,`  
-`saveretroplot = FALSE)  `  
+`saveretroplot = FALSE,`  
+`nameplots = "")  `  
 
 The function returns a list that includes the biomass index values and Mohn's rho along with the two plots.
