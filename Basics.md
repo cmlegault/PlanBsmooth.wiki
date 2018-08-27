@@ -25,7 +25,7 @@ or you can be explicit in defining each option, as with this example of importin
 `                       standardize     = FALSE,`  
 `                       usesurvey       = NA,`  
 `                       saveplots       = FALSE,`  
-`                       showplots       = TRUE,
+`                       showplots       = TRUE,`
 `                       nameplots       = "")`  
 
 There are times when you do not want to use all the surveys available to create the average, for example due to a particular survey not catching old fish. The usesurvey option in ReadRaw and ReadADIOS allow the user to select which surveys to average by supplying a vector of either TRUE/FALSE for each available survey. For example,  
@@ -35,7 +35,7 @@ There are times when you do not want to use all the surveys available to create 
                   `standardize     = FALSE,`  
                   `usesurvey       = NA,`  
                   `saveplots       = TRUE,`  
-                  `showplots       = TRUE
+                  `showplots       = TRUE,`
                   `nameplots       = "")`    
 will use all four surveys to create the average. Both ReadRaw and ReadADIOS print to screen the surveys available in the order needed for the usesurvey variable. Alternatively, you can look at the file "adios_converted_data_172909_CCGOM.csv" in the output directory to see the ordering of the surveys. They follow the ADIOS! standard of being sorted by Purpose Code then Survey. So in this example the four surveys are ordered NMFS fall, NMFS spring, MADMF fall, MADMF spring. If you want to compute the average using only the two NMFS surveys, use:  
 `ccyt.avg <- ReadADIOS(data.dir    = my.data.dir,`  
@@ -44,7 +44,7 @@ will use all four surveys to create the average. Both ReadRaw and ReadADIOS prin
                   `standardize     = FALSE,`  
                   `usesurvey       = c(TRUE, TRUE, FALSE, FALSE), # use only the 2 NMFS surveys`  
                   `saveplots       = FALSE,`  
-                  `showplots       = TRUE,
+                  `showplots       = TRUE,`
                   `nameplots       = "")`  
    
 If you have a network connection made, you can access the ADIOS! directory directly using  
@@ -62,7 +62,7 @@ or defining each variable explicitly:
                               `nyears        = 33,`  
                               `loess.span    = 0.3,`  
                               `saveplots     = FALSE,`  
-                              `showplots     = TRUE,
+                              `showplots     = TRUE,`
                               `nameplots     = "")`  
 
 The variable gbcod.res is a list with all the components of the Plan B smooth approach (data, loess fit with standard errors, data and log linear fit for most recent three years, and multiplier). The multiplier is what is used to modify the recent three year average of catch (used in GB cod) or quota.
