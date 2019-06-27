@@ -5,10 +5,11 @@ This is a simple R package to standardize the Plan B smooth approach for the gro
 To get started, you'll want to grab the latest and greatest version of the package:
 `devtools::install_github("cmlegault/PlanBsmooth")`    
 
-and then load it and tidyverse:  
+and then load it and some necessary packages (you'll need to install them first if you haven't already):  
 `    library(PlanBsmooth)`  
 `    library(ggplot2)  `  
 `    library(dplyr)  `  
+`    library(tidyr)  `
 
 I've supplied three example data files in the data directory. You can copy these to your computer and then set up the names in the following manner:  
 `    my.data.dir <- "C:/Users/chris.legault/Desktop/runPlanBsmooth/data"  `  
