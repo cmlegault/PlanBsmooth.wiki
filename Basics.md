@@ -25,8 +25,8 @@ or you can be explicit in defining each option, as with this example of importin
 `                       adios.file.name = gbcod.adios.file.name,`  
 `                       od              = my.out.dir,`  
 `                       standardize     = FALSE,`  
-`                       usesurvey       = NA,`
-`                       narmavgflag     = FALSE,  
+`                       usesurvey       = NA,`  
+`                       narmavgflag     = FALSE,`  
 `                       saveplots       = FALSE,`  
 `                       nameplots       = "")`  
 
@@ -36,7 +36,7 @@ There are times when you do not want to use all the surveys available to create 
                   `od              = my.out.dir,`  
                   `standardize     = FALSE,`  
                   `usesurvey       = NA,`  
-                  `narmavgflag     = FALSE,  
+                  `narmavgflag     = FALSE,`    
                   `saveplots       = TRUE,`  
                   `nameplots       = "")`    
 will use all four surveys to create the average. Both ReadRaw and ReadADIOS print to screen the surveys available in the order needed for the usesurvey variable. Alternatively, you can look at the file "adios_converted_data_172909_CCGOM.csv" in the output directory to see the ordering of the surveys. They follow the ADIOS! standard of being sorted by Purpose Code then Survey. So in this example the four surveys are ordered NMFS fall, NMFS spring, MADMF fall, MADMF spring. If you want to compute the average using only the two NMFS surveys, use:  
@@ -45,11 +45,11 @@ will use all four surveys to create the average. Both ReadRaw and ReadADIOS prin
                   `od              = my.out.dir,`  
                   `standardize     = FALSE,`  
                   `usesurvey       = c(TRUE, TRUE, FALSE, FALSE), # use only the 2 NMFS surveys`  
-                  `narmavgflag     = FALSE,  
+                  `narmavgflag     = FALSE,`    
                   `saveplots       = FALSE,`  
                   `nameplots       = "")`  
    
-If one or more of the surveys is missing in a given year, the default setting for narmavgflag (FALSE) will create a missing value for the average of that year. If you want to compute the average ignoring the missing survey value, set narmavgflag to TRUE.
+If one or more of the surveys is missing in a given year, the default setting for narmavgflag (FALSE) will create a missing value for the average of that year. If you want to compute the average ignoring the missing survey value, set narmavgflag to TRUE.    
 
 If you have a network connection made, you can access the ADIOS! directory directly using  
 `adios.dir <- "//net/home0/pdy/pub/STOCKEFF/ADIOS/ADIOS_SV/website/webfiles"`  
