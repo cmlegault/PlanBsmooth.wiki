@@ -26,6 +26,7 @@ or you can be explicit in defining each option, as with this example of importin
 `                       od              = my.out.dir,`  
 `                       standardize     = FALSE,`  
 `                       usesurvey       = NA,`  
+`                       shiftfallflag   = TRUE,`  
 `                       narmavgflag     = FALSE,`  
 `                       saveplots       = FALSE,`  
 `                       nameplots       = "")`  
@@ -36,6 +37,7 @@ There are times when you do not want to use all the surveys available to create 
                   `od              = my.out.dir,`  
                   `standardize     = FALSE,`  
                   `usesurvey       = NA,`  
+                  `shiftfallflag   = TRUE,`  
                   `narmavgflag     = FALSE,`    
                   `saveplots       = TRUE,`  
                   `nameplots       = "")`    
@@ -45,11 +47,12 @@ will use all four surveys to create the average. Both ReadRaw and ReadADIOS prin
                   `od              = my.out.dir,`  
                   `standardize     = FALSE,`  
                   `usesurvey       = c(TRUE, TRUE, FALSE, FALSE), # use only the 2 NMFS surveys`  
+                  `shiftfallflag   = TRUE,`  
                   `narmavgflag     = FALSE,`    
                   `saveplots       = FALSE,`  
                   `nameplots       = "")`  
    
-If one or more of the surveys is missing in a given year, the default setting for narmavgflag (FALSE) will create a missing value for the average of that year. If you want to compute the average ignoring the missing survey value, set narmavgflag to TRUE.    
+If one or more of the surveys is missing in a given year, the default setting for narmavgflag (FALSE) will create a missing value for the average of that year. If you want to compute the average ignoring the missing survey value, set narmavgflag to TRUE. The shiftfallflag allows the user to determine whether the Fall survey is shifted ahead a year to be averaged with the subsequent Spring survey (TRUE) or left in the year it occurred (FALSE).    
 
 If you have a network connection made, you can access the ADIOS! directory directly using  
 `adios.dir <- "//net/home0/pdy/pub/STOCKEFF/ADIOS/ADIOS_SV/website/webfiles"`  
