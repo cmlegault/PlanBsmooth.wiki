@@ -2,7 +2,7 @@ The function RunRetro has been added to PlanBsmooth. It conducts the standard re
 
 To use the function specifying all defaults
 `gbcod.retro <- RunRetro(dat = gbcod.avg,  `  
-`od =".\\",  `  
+`od =".",  `  
 `my.title = "",`  
 `terminal.year = NA,`  
 `nyears = 33,`  
